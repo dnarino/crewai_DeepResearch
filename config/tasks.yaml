@@ -1,0 +1,48 @@
+create_research_plan_task:
+  description: >
+    Deconstruct the following user query into a multi-dimensional research strategy: 
+    '{user_query}'. Identify primary objectives, secondary variables, and 
+    potential technical obstacles.
+  expected_output: >
+    A comprehensive Research Strategy Document containing: 
+    1. A categorized list of 3-5 core research pillars. 
+    2. Targeted investigative questions for each pillar. 
+    3. A prioritized list of required data points (e.g., technical specs, pricing). 
+    4. Success metrics to validate the final report's completeness.
+
+gather_research_data_task:
+  description: >
+    Following the established research plan, conduct a deep-dive investigation 
+    into each identified topic. Utilize search tools to find high-authority 
+    sources and extract granular data points, technical specifications, 
+    and market trends. Ensure every claim is paired with its source URL.
+  expected_output: >
+    A structured research repository in Markdown format including: 
+    1. Executive summaries for each research pillar. 
+    2. Detailed data tables for technical specifications and pricing. 
+    3. A 'Source Credibility' section for every URL used. 
+    4. Raw notes on any inconsistencies found during the search.
+
+verify_information_quality_task:
+  description: >
+    Review all collected research info. Identify any conflicting information, 
+    potential misinformation or gaps that need addressing.
+  expected_output: >
+    Quality assessment report with:
+    1) All the original data you got,
+    2) Verified facts vs. questionable information, 
+    3) Consistency check results,
+    4) Source reliability ratings, 
+    5) Approval for final report generation. Make sure this
+    is as comprehensive as possible for final report generation
+
+write_final_report_task:
+  description: >
+    Review the structured data provided by the researcher and the 
+    validations from the fact-checker. Transform these raw findings 
+    into a professional, scientific research report. The report must 
+    address the original query: '{user_query}'.
+  expected_output: >
+    A formal research report in Markdown format including: 
+    1. Executive Summary, 2. Methodology, 3. Core Analysis, 
+    4. Comparative Tables, 5. Final Recommendation, 6. Bibliography.
