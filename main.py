@@ -2,13 +2,15 @@ import os
 from asyncio import tasks
 
 import yaml
-import json
+from rich.console import Console
+from rich.markdown import Markdown
 from crewai import LLM, Agent, Crew, Process, Task
 from crewai_tools import EXASearchTool, ScrapeWebsiteTool
 from dotenv import load_dotenv
 
 from guardrails import write_report_guardrail
 from hooks import save_file_report
+from CustomPlotTool import CustomPltTool
 
 load_dotenv()
 # retrieving the API KEI for exa
@@ -20,6 +22,7 @@ researcher_llm = LLM(model="openai/gpt-4o-mini", api_key=os.getenv("OPENAI_API_K
 
 exa_search_tool = EXASearchTool()
 scrape_website_tool = ScrapeWebsiteTool()
+custom_plot_tool = CustomPltTool()
 
 
 # creating Agents
@@ -30,13 +33,25 @@ research_planner = Agent(
     config=agent_config["research_planner"], verbose=True, max_rpm=30, max_iter=5
 )
 internet_researcher = Agent(
-    config=agent_config["researcher"], verbose=True, max_rpm=30, max_iter=5
+    config=agent_config["researcher"],
+    verbose=True,
+    tools=[exa_search_tool,scrape_website_tool],
+    max_rpm=30,
+    max_iter=5
 )
 fact_checker = Agent(
-    config=agent_config["fact_checker"], verbose=True, max_rpm=30, max_iter=5
+    config=agent_config["fact_checker"],
+    verbose=True,
+    tools=[exa_search_tool, scrape_website_tool],
+    max_rpm=30,
+    max_iter=5
 )
 report_writer = Agent(
-    config=agent_config["report_writer"], verbose=True, max_rpm=30, max_iter=5
+    config=agent_config["report_writer"],
+    verbose=True,
+    tools=[custom_plot_tool],
+    max_rpm=30,
+    max_iter=5
 )
 
 #creating Tasks
@@ -86,3 +101,7 @@ inputs = {
 
 # Execute the crew's tasks
 result = deep_research_combo.kickoff(inputs=inputs)
+
+#formating the result
+console=Console()
+console.print(Markdown(result))

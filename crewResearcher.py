@@ -52,7 +52,7 @@ fact_checker = Agent(
         "and flag potential misinformation"
     ),
     backstory=(
-        "You are a Senior Forensic Data Analyst specialized in scientific "
+        "You are a Senior Forensic data Analyst specialized in scientific "
         "integrity and peer-review validation. Your primary function is to "
         "scrutinize every claim with a 'zero-trust' mindset. You excel at "
         "identifying statistical anomalies, logical fallacies, and 'hallucinated' "
